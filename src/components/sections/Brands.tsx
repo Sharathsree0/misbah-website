@@ -2,9 +2,18 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { CakeSlice, Cookie, GlassWater, Droplet, ArrowRight } from 'lucide-react';
 
-// Native Scroll Reveal Component
-const FadeUp = ({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) => {
+// Native scroll-reveal: fades up + in
+const FadeUp = ({
+  children,
+  delay = 0,
+  className = '',
+}: {
+  children: React.ReactNode;
+  delay?: number;
+  className?: string;
+}) => {
   const [isVisible, setIsVisible] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -16,7 +25,7 @@ const FadeUp = ({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
           observer.disconnect();
         }
       },
-      { threshold: 0.1 }
+      { threshold: 0.15 }
     );
     if (ref.current) observer.observe(ref.current);
     return () => observer.disconnect();
@@ -27,7 +36,7 @@ const FadeUp = ({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
       ref={ref}
       className={`transition-all duration-1000 ease-out ${
         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'
-      }`}
+      } ${className}`}
       style={{ transitionDelay: `${delay}ms` }}
     >
       {children}
@@ -35,89 +44,185 @@ const FadeUp = ({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
   );
 };
 
-const Brands = () => {
-  const brandCards = [
-    {
-      id: 'misbah-kunafa',
-      name: 'Misbah',
-      category: 'Premium Kunafa',
-      icon: 'fa-cheese',
-      iconColor: 'text-orange-500',
-      bgColor: 'bg-orange-50',
-      hoverBorder: 'group-hover:border-[#C89B3C]/30', // Brand Gold
-    },
-    {
-      id: 'kurkos',
-      name: 'Kurkos',
-      category: 'Snacks & Chips',
-      icon: 'fa-cookie',
-      iconColor: 'text-yellow-500',
-      bgColor: 'bg-yellow-50',
-      hoverBorder: 'group-hover:border-yellow-400/30',
-    },
-    {
-      id: 'puro',
-      name: 'Puro',
-      category: 'Fruit Drinks',
-      icon: 'fa-glass-water',
-      iconColor: 'text-blue-500',
-      bgColor: 'bg-blue-50',
-      hoverBorder: 'group-hover:border-blue-400/30',
-    },
-    {
-      id: 'aqua-ionizer', // Example ID for future expansion
-      name: 'Aqua',
-      category: 'Ionizer Machines',
-      icon: 'fa-droplet',
-      iconColor: 'text-cyan-500',
-      bgColor: 'bg-cyan-50',
-      hoverBorder: 'group-hover:border-cyan-400/30',
-    }
-  ];
+// Native scroll-reveal: slides in from a side (used for the image half)
+const RevealSide = ({
+  children,
+  direction = 'left',
+  className = '',
+}: {
+  children: React.ReactNode;
+  direction?: 'left' | 'right';
+  className?: string;
+}) => {
+  const [isVisible, setIsVisible] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.15 }
+    );
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+
+  const hiddenTranslate = direction === 'left' ? '-translate-x-16' : 'translate-x-16';
 
   return (
-    <section id="brands" className="py-32 bg-[#F5F5F7] relative">
-      <div className="max-w-[90rem] mx-auto px-6 md:px-12">
-        
-        <FadeUp>
-          <div className="text-center mb-24">
-            <span className="text-[#D62828] text-xs font-bold tracking-[0.2em] uppercase mb-4 block">
-              Our Portfolio
-            </span>
-            <h2 className="font-serif text-5xl md:text-7xl text-[#111111] mb-6">
-              A Universe of Brands
-            </h2>
-            <p className="text-gray-500 text-xl max-w-2xl mx-auto font-light">
-              Representing excellence across multiple categories, tailored for diverse consumer needs.
-            </p>
-          </div>
-        </FadeUp>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-10">
-          {brandCards.map((brand, index) => (
-            <FadeUp key={brand.id} delay={index * 150}>
-              <Link href={`/brands/${brand.id}`}>
-                <div 
-                  className={`group relative bg-white rounded-3xl p-10 flex flex-col items-center justify-center text-center shadow-sm hover:shadow-[0_30px_60px_-20px_rgba(0,0,0,0.1)] transition-all duration-500 hover:-translate-y-2 cursor-pointer border border-gray-100 h-full`}
-                >
-                  <div className={`w-24 h-24 mb-6 rounded-full ${brand.bgColor} flex items-center justify-center group-hover:scale-110 transition-transform duration-500`}>
-                    {/* Assuming FontAwesome is linked in your layout */}
-                    <i className={`fas ${brand.icon} text-4xl ${brand.iconColor}`}></i>
-                  </div>
-                  <h3 className="font-serif text-2xl font-bold mb-2 text-[#111111]">{brand.name}</h3>
-                  <p className="text-sm text-gray-500">{brand.category}</p>
-                  
-                  {/* Dynamic Hover Border */}
-                  <div className={`absolute inset-0 border-2 border-transparent ${brand.hoverBorder} rounded-3xl transition-colors duration-500 pointer-events-none`}></div>
-                </div>
-              </Link>
-            </FadeUp>
-          ))}
-        </div>
-
-      </div>
-    </section>
+    <div
+      ref={ref}
+      className={`transition-all duration-1000 ease-out ${
+        isVisible ? 'opacity-100 translate-x-0' : `opacity-0 ${hiddenTranslate}`
+      } ${className}`}
+    >
+      {children}
+    </div>
   );
 };
 
-export default Brands;
+// NOTE: placeholder photos reused from your Gallery component — swap these
+// for real product photography for each brand before shipping.
+const brandCards = [
+  {
+    id: 'misbah-kunafa',
+    name: 'Misbah',
+    category: 'Premium Kunafa',
+    description:
+      'Golden, crisp, and rich — our signature kunafa brings authentic dessert craftsmanship to every table, made fresh for global markets.',
+    icon: CakeSlice,
+    iconColor: 'text-orange-500',
+    bgColor: 'bg-orange-50',
+    image:
+      'https://images.unsplash.com/photo-1587293852726-70cdb56c2866?auto=format&fit=crop&w=1600&q=80',
+  },
+  {
+    id: 'kurkos',
+    name: 'Kurkos',
+    category: 'Snacks & Chips',
+    description:
+      'Bold flavors and a satisfying crunch — Kurkos keeps snack aisles exciting across every market we serve.',
+    icon: Cookie,
+    iconColor: 'text-yellow-500',
+    bgColor: 'bg-yellow-50',
+    image:
+      'https://images.unsplash.com/photo-1599490659213-e2b9527bd087?auto=format&fit=crop&w=1600&q=80',
+  },
+  {
+    id: 'puro',
+    name: 'Puro',
+    category: 'Fruit Drinks',
+    description:
+      'Refreshing, natural, and vibrant — Puro delivers real fruit taste in every bottle, no compromise.',
+    icon: GlassWater,
+    iconColor: 'text-blue-500',
+    bgColor: 'bg-blue-50',
+    image:
+      'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=1600&q=80',
+  },
+  {
+    id: 'aqua-ionizer',
+    name: 'Aqua',
+    category: 'Ionizer Machines',
+    description:
+      'Advanced ionizing technology for healthier hydration, engineered for everyday wellness.',
+    icon: Droplet,
+    iconColor: 'text-cyan-500',
+    bgColor: 'bg-cyan-50',
+    image:
+      'https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?auto=format&fit=crop&w=1600&q=80',
+  },
+];
+
+export default function Brands() {
+  return (
+    <section id="brands">
+      {/* Section intro */}
+      <div className="bg-[#F5F5F7] py-28 md:py-32">
+        <div className="mx-auto max-w-[90rem] px-6 text-center md:px-12">
+          <FadeUp>
+            <span className="mb-4 block text-xs font-bold uppercase tracking-[0.2em] text-[#D62828]">
+              Our Portfolio
+            </span>
+            <h2 className="mb-6 font-serif text-5xl text-[#111111] md:text-7xl">
+              A Universe of Brands
+            </h2>
+            <p className="mx-auto max-w-2xl text-xl font-light text-gray-500">
+              Representing excellence across multiple categories, tailored for
+              diverse consumer needs.
+            </p>
+          </FadeUp>
+        </div>
+      </div>
+
+      {/* Full-screen alternating product sections */}
+      {brandCards.map((brand, index) => {
+        const Icon = brand.icon;
+        const reversed = index % 2 === 1;
+
+        return (
+          <Link key={brand.id} href={`/brands/${brand.id}`} className="group block">
+            <div
+              className={`relative flex min-h-screen w-full flex-col ${
+                reversed ? 'lg:flex-row-reverse' : 'lg:flex-row'
+              }`}
+            >
+              {/* Image half */}
+              <RevealSide
+                direction={reversed ? 'right' : 'left'}
+                className="relative h-[50vh] w-full overflow-hidden lg:h-screen lg:w-1/2"
+              >
+                <img
+                  src={brand.image}
+                  alt={brand.name}
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-black/10 transition-colors duration-500 group-hover:bg-black/25" />
+              </RevealSide>
+
+              {/* Text half */}
+              <div className="relative flex w-full items-center justify-center bg-white px-8 py-16 lg:h-screen lg:w-1/2 lg:px-16">
+                {/* faint index number for editorial feel */}
+                <span className="pointer-events-none absolute right-8 top-8 font-serif text-[8rem] leading-none text-gray-100 lg:right-16 lg:top-16">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+
+                <FadeUp className="relative max-w-md">
+                  <div
+                    className={`mb-6 flex h-16 w-16 items-center justify-center rounded-full ${brand.bgColor}`}
+                  >
+                    <Icon className={brand.iconColor} size={28} strokeWidth={1.5} />
+                  </div>
+
+                  <span className={`mb-3 block text-xs font-bold uppercase tracking-[0.3em] ${brand.iconColor}`}>
+                    {brand.category}
+                  </span>
+
+                  <h3 className="mb-5 font-serif text-4xl text-[#111111] md:text-5xl">
+                    {brand.name}
+                  </h3>
+
+                  <p className="mb-8 text-lg leading-relaxed text-gray-600">
+                    {brand.description}
+                  </p>
+
+                  <span className="inline-flex items-center gap-2 text-sm font-bold uppercase tracking-widest text-[#111111] transition-colors group-hover:text-[#D62828]">
+                    View Product{' '}
+                    <ArrowRight
+                      size={16}
+                      className="transition-transform group-hover:translate-x-1"
+                    />
+                  </span>
+                </FadeUp>
+              </div>
+            </div>
+          </Link>
+        );
+      })}
+    </section>
+  );
+}
