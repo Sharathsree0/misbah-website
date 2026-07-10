@@ -37,7 +37,6 @@ export default function RootLayout({
         
         {children}
         
-        {/* The global corporate footer */}
         <Footer />
       </body>
     </html>

@@ -5,16 +5,16 @@ import Brands from "../components/sections/Brands";
 import Categories from "../components/sections/Categories";
 import Contact from "../components/sections/Contact";
 import Footer from "../components/layout/Footer";
+import Features from "@/components/sections/Features";
 export default function Home(){
   return (
     <>
-      <Navbar />
       <Hero />
       <About />
       <Brands />
+      <Features/>
       <Categories />
       <Contact />
-      <Footer />
     </>
   );
 }

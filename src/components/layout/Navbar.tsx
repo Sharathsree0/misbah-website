@@ -11,8 +11,7 @@ export default function Navbar() {
     const [brandMenu, setBrandMenu] = useState(false);
 
     const pathname = usePathname();
-    if (pathname.startsWith('/brands/')) return null;
-    
+   
     const navLinks = [
         { title: "HOME", href: "/" },
         { title: "BRANDS", href: "#", hasMegaMenu: true },
@@ -31,6 +30,7 @@ export default function Navbar() {
         return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
+     if (pathname.startsWith('/brands/')) return null;
     // Smooth background transitions and bottom "pull" shadow effect
 
     const navbarClasses = isScrolled
