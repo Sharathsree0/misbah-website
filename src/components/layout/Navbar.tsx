@@ -2,12 +2,15 @@
 
 import { useEffect, useState } from "react";
 import { Search, Globe, ChevronDown, Menu, X } from "lucide-react";
-
+import { usePathname } from 'next/navigation';
 export default function Navbar() {
     const [isScrolled, setIsScrolled] = useState(false);
     const [mobileMenu, setMobileMenu] = useState(false);
     const [brandMenu, setBrandMenu] = useState(false);
 
+    const pathname = usePathname();
+    if (pathname.startsWith('/brands/')) return null;
+    
     const navLinks = [
         { title: "HOME", href: "/" },
         { title: "BRANDS", href: "#", hasMegaMenu: true },
