@@ -6,6 +6,7 @@ import Categories from "../components/sections/Categories";
 import Contact from "../components/sections/Contact";
 import Footer from "../components/layout/Footer";
 import Features from "@/components/sections/Features";
+import Gallery from "@/components/sections/Gallery";
 export default function Home(){
   return (
     <>
@@ -15,6 +16,7 @@ export default function Home(){
       <Features/>
       <Categories />
       <Contact />
+      <Gallery/>
     </>
   );
 }
