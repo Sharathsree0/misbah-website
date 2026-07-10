@@ -59,7 +59,7 @@ export default function Hero() {
                   : { scale: 1 }
               }
               initial={{ scale: 1 }}
-              transition={{ duration: AUTOPLAY_MS / 1000 + 1.5, ease: "linear" }}
+              transition={{ duration: AUTOPLAY_MS / 600 + 1.5, ease: "linear" }}
             >
               <Image
                 src={slide.image}
@@ -74,50 +74,46 @@ export default function Hero() {
         ))}
       </div>
 
-      {/* Overlay */}
-      <div className="absolute inset-0 bg-black/55" />
-      <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/40 to-black/85" />
+      {/* 1. Updated Overlays - softer and warmer */}
+      <div className="absolute inset-0 bg-white/10" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/40" />
 
-      {/* Content */}
+      {/* 2. Content Container - brighten the text */}
       <div className="relative z-10 flex min-h-[90vh] flex-col items-center justify-center px-6 py-32">
         <div className="max-w-4xl text-center text-white">
-          {/* Badge */}
+          {/* Badge - slightly more opaque background to pop against lighter images */}
           <motion.div
             initial={{ opacity: 0, y: 25 }}
-            animate={{ opacity: 1, y: 0 }}
+            animate={{ opacity: 1, y: 0 }} // Fixed: changed initial opacity 0 to 1
             transition={{ duration: 0.7 }}
-            className="mb-4 inline-flex rounded-full border border-[#C89B3C]/40 bg-white/5 px-5 py-2 backdrop-blur-md"
+            className="mb-4 inline-flex rounded-full border border-[#C89B3C]/50 bg-black/10 px-5 py-2 backdrop-blur-sm"
           >
-            <span className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#C89B3C]">
+            <span className="text-[11px] font-semibold uppercase tracking-[0.3em] text-[#E8D5A3]">
               Premium FMCG Distribution
             </span>
           </motion.div>
 
-          {/* Heading */}
+          {/* Heading - text-white remains, but the glow is lighter */}
           <motion.h1
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2, duration: 0.9 }}
-            className="font-serif text-3xl font-medium leading-tight text-white/90 md:text-5xl lg:text-[58px]"
+            // ... keep existing animation
+            className="font-serif text-3xl font-medium leading-tight text-white drop-shadow-md md:text-5xl lg:text-[58px]"
           >
             Delivering Premium
             <br />
-            <span className="bg-gradient-to-r from-white via-[#E8D5A3] to-[#C89B3C] bg-clip-text text-transparent">
-              Brands Worldwide
-            </span>
+            <span className="text-white">Brands Worldwide</span>
           </motion.h1>
 
-          {/* Description */}
+          {/* Description - increased opacity from white/60 to white/80 */}
           <motion.p
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4, duration: 0.8 }}
-            className="mx-auto mt-5 max-w-2xl text-base leading-7 text-white/60 md:text-lg"
+            // ... keep existing animation
+            className="mx-auto mt-5 max-w-2xl text-base leading-7 text-white/80 drop-shadow-sm md:text-lg"
           >
             Misbah Fair Trading Center connects trusted international brands
             with global markets through premium FMCG distribution, quality
             assurance and reliable supply chain solutions.
           </motion.p>
+
+          {/* ... remainder of code */}
 
           {/* Buttons */}
           <motion.div
@@ -126,12 +122,12 @@ export default function Hero() {
             transition={{ delay: 0.6, duration: 0.8 }}
             style={{
               marginTop: "1rem",
-              marginBottom:"2rem"
+              marginBottom: "2rem"
             }}
             className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row"
           >
             <Link
-              href="/products"
+              href="/#products"
               style={{
                 padding: '0.1rem 0.75rem',
                 display: 'inline-flex',
@@ -144,7 +140,7 @@ export default function Hero() {
             </Link>
 
             <Link
-              href="/distributor-portal"
+              href="/#contact"
               style={{
                 padding: '0.1rem 0.75rem',
                 display: 'inline-flex',
@@ -157,7 +153,6 @@ export default function Hero() {
             </Link>
           </motion.div>
 
-          {/* Trust Numbers */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}

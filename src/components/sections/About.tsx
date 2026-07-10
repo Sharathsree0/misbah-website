@@ -3,27 +3,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { ShieldCheck } from 'lucide-react';
 
-/**
- * FONTS — add these once in your root layout (next/font/google), then the
- * classes below (font-display / font-body / font-mono-trade) will pick them up
- * if you map them to those names in tailwind.config, or just swap the inline
- * font stacks below for the CSS variables next/font gives you.
- *
- *   import { Fraunces, IBM_Plex_Sans, IBM_Plex_Mono } from 'next/font/google';
- *   const fraunces = Fraunces({ subsets: ['latin'], variable: '--font-display' });
- *   const plexSans = IBM_Plex_Sans({ subsets: ['latin'], weight: ['400','500'], variable: '--font-body' });
- *   const plexMono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['500'], variable: '--font-mono-trade' });
- *
- * Until then, the stacks below fall back gracefully to system serif/sans/mono.
- */
 const FONT_DISPLAY = "'Fraunces', 'Iowan Old Style', Georgia, serif";
 const FONT_BODY = "'IBM Plex Sans', 'Inter', sans-serif";
 const FONT_MONO = "'IBM Plex Mono', 'SF Mono', monospace";
 
-// ----------------------------------------------------------------------
-// Palette (paper / ink / brass / stamp) — kept as one object so it's easy
-// to retune in one place.
-// ----------------------------------------------------------------------
 const C = {
   paper: '#F6F1E4',
   paperDeep: '#EFE7D3',
@@ -35,9 +18,6 @@ const C = {
   line: '#DCD1B4',
 };
 
-// ----------------------------------------------------------------------
-// Scroll reveal — fade up
-// ----------------------------------------------------------------------
 const FadeUp = ({
   children,
   delay = 0,
@@ -80,9 +60,6 @@ const FadeUp = ({
   );
 };
 
-// ----------------------------------------------------------------------
-// Scroll reveal — settle in with a slight rotation (used for the seal)
-// ----------------------------------------------------------------------
 const SettleIn = ({
   children,
   delay = 0,
@@ -122,9 +99,6 @@ const SettleIn = ({
   );
 };
 
-// ----------------------------------------------------------------------
-// Scroll reveal — slides in from the side (used for the image panel)
-// ----------------------------------------------------------------------
 const RevealSide = ({
   children,
   direction = 'right',
@@ -152,7 +126,6 @@ const RevealSide = ({
   }, []);
 
   const hiddenTranslate = direction === 'left' ? '-translate-x-16' : 'translate-x-16';
-
   return (
     <div
       ref={ref}
@@ -165,9 +138,6 @@ const RevealSide = ({
   );
 };
 
-// ----------------------------------------------------------------------
-// Animated counter
-// ----------------------------------------------------------------------
 const AnimatedCounter = ({ target, startAnimating }: { target: number; startAnimating: boolean }) => {
   const [count, setCount] = useState(0);
 
@@ -190,11 +160,6 @@ const AnimatedCounter = ({ target, startAnimating }: { target: number; startAnim
   return <span>{count}</span>;
 };
 
-// ----------------------------------------------------------------------
-// Trade seal — the signature element. A dashed "die-cut" ring with
-// circular-set copy that turns very slowly, and a fixed, upright
-// center mark — the way an ink stamp or certificate seal reads.
-// ----------------------------------------------------------------------
 const TradeSeal = () => (
   <div className="relative h-28 w-28 sm:h-36 sm:w-36">
     <svg
@@ -241,9 +206,6 @@ const TradeSeal = () => (
   </div>
 );
 
-// ----------------------------------------------------------------------
-// Main About Section
-// ----------------------------------------------------------------------
 const About = () => {
   const [startCounters, setStartCounters] = useState(false);
 
@@ -251,9 +213,9 @@ const About = () => {
     <section
       id="about"
       style={{ backgroundColor: C.paper }}
-      className="relative overflow-hidden lg:flex lg:h-screen lg:min-h-screen"
+      className="relative flex min-h-screen items-center justify-center overflow-hidden py-20"
     >
-      {/* faint route-line texture, wide and quiet */}
+      {/* faint route-line texture, stays as the background */}
       <svg
         aria-hidden
         className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.06]"
@@ -274,9 +236,9 @@ const About = () => {
         />
       </svg>
 
-      {/* LEFT — copy, vertically centered within the full-height section */}
+      {/* Centered Content Container */}
       <div
-        className="relative flex flex-col justify-center py-20 lg:h-screen lg:w-1/2 lg:py-0"
+        className="relative z-10 flex flex-col items-center text-center"
         style={{ paddingLeft: 'clamp(1.5rem, 6vw, 6rem)', paddingRight: 'clamp(1.5rem, 5vw, 4rem)' }}
       >
         <FadeUp onVisible={(visible) => setStartCounters(visible)}>
@@ -284,12 +246,11 @@ const About = () => {
             className="mb-5 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.3em]"
             style={{ fontFamily: FONT_MONO, color: C.brass }}
           >
-            <span className="h-px w-8" style={{ backgroundColor: C.brass }} />
             About Misbah
           </span>
 
           <h2
-            className="mb-7 text-4xl leading-[1.15] sm:text-5xl lg:text-[3.4rem]"
+            className="mb-7 text-4xl leading-[1.15] sm:text-5xl lg:text-[4rem]"
             style={{ fontFamily: FONT_DISPLAY, color: C.ink }}
           >
             A heritage of{' '}
@@ -297,7 +258,7 @@ const About = () => {
           </h2>
 
           <p
-            className="max-w-md text-base leading-relaxed sm:text-[17px]"
+            className="mx-auto max-w-2xl text-base leading-relaxed sm:text-[17px]"
             style={{ fontFamily: FONT_BODY, color: C.inkSoft }}
           >
             Misbah Fair Trading Center is more than a distributor; we are
@@ -306,9 +267,9 @@ const About = () => {
           </p>
         </FadeUp>
 
-        <FadeUp delay={150} className="mt-14 max-w-lg">
+        <FadeUp delay={150} className="mt-14 max-w-2xl">
           <div
-            className="flex flex-wrap items-start gap-x-10 gap-y-8 border-t pt-8"
+            className="flex flex-wrap items-center justify-center gap-x-10 gap-y-8 border-t pt-8"
             style={{ borderColor: C.line }}
           >
             <div>
@@ -353,42 +314,6 @@ const About = () => {
           </div>
         </FadeUp>
       </div>
-
-      {/* RIGHT — full-height image with trade seal signature */}
-      <RevealSide
-        direction="right"
-        className="relative h-[60vh] w-full overflow-hidden lg:h-screen lg:w-1/2"
-      >
-        <img
-          src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=1600&q=80"
-          alt="Misbah corporate environment"
-          className="h-full w-full object-cover"
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(to top, rgba(28,37,48,0.55), rgba(28,37,48,0.05) 45%, rgba(28,37,48,0.15) 100%)',
-          }}
-        />
-        {/* hairline inset frame */}
-        <div
-          className="pointer-events-none absolute inset-4 border sm:inset-6"
-          style={{ borderColor: 'rgba(246,241,228,0.35)' }}
-        />
-
-        <blockquote
-          className="absolute bottom-10 left-8 right-8 text-lg font-medium text-white sm:left-12 sm:right-12"
-          style={{ fontFamily: FONT_DISPLAY }}
-        >
-          &ldquo;Setting the gold standard in global product
-          distribution.&rdquo;
-        </blockquote>
-
-        <SettleIn delay={500} className="absolute top-8 left-8 sm:top-10 sm:left-10">
-          <TradeSeal />
-        </SettleIn>
-      </RevealSide>
     </section>
   );
 };
