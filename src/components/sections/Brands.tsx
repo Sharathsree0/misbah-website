@@ -3,6 +3,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { CakeSlice, Cookie, GlassWater, Droplet, ArrowRight } from 'lucide-react';
+import kunafa from "../../../public/images/hero/hero7.jpg";
+import aqua from "../../../public/images/brands/aqua1.jpg";
+import drink from "../../../public/images/brands/drink1.jpg";
+import kuru from "../../../public/images/brands/kur1.jpg";
 
 // Native scroll-reveal: fades up + in
 const FadeUp = ({
@@ -97,8 +101,7 @@ const brandCards = [
     icon: CakeSlice,
     iconColor: 'text-orange-500',
     bgColor: 'bg-orange-50',
-    image:
-      'https://images.unsplash.com/photo-1587293852726-70cdb56c2866?auto=format&fit=crop&w=1600&q=80',
+    image:kunafa,
   },
   {
     id: 'kurkos',
@@ -109,8 +112,7 @@ const brandCards = [
     icon: Cookie,
     iconColor: 'text-yellow-500',
     bgColor: 'bg-yellow-50',
-    image:
-      'https://images.unsplash.com/photo-1599490659213-e2b9527bd087?auto=format&fit=crop&w=1600&q=80',
+    image:kuru,
   },
   {
     id: 'puro',
@@ -121,8 +123,7 @@ const brandCards = [
     icon: GlassWater,
     iconColor: 'text-blue-500',
     bgColor: 'bg-blue-50',
-    image:
-      'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=1600&q=80',
+    image:drink,
   },
   {
     id: 'aqua-ionizer',
@@ -133,8 +134,7 @@ const brandCards = [
     icon: Droplet,
     iconColor: 'text-cyan-500',
     bgColor: 'bg-cyan-50',
-    image:
-      'https://images.unsplash.com/photo-1621506289937-a8e4df240d0b?auto=format&fit=crop&w=1600&q=80',
+    image:aqua,
   },
 ];
 
@@ -177,7 +177,7 @@ export default function Brands() {
                 className="relative h-[50vh] w-full overflow-hidden lg:h-screen lg:w-1/2"
               >
                 <img
-                  src={brand.image}
+                  src={brand.image.src}
                   alt={brand.name}
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />

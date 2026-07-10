@@ -8,7 +8,7 @@ import { motion, useReducedMotion, AnimatePresence } from "framer-motion";
 import hero1 from "../../../public/images/hero/hero8.jpg";
 import hero2 from "../../../public/images/hero/hero5.jpg";
 import hero3 from "../../../public/images/hero/hero7.jpg";
-import hero4 from "../../../public/images/hero/hero4.jpg";
+import hero4 from "../../../public/images/hero/hero8.jpg";
 
 const slides = [
   { image: hero1, alt: "Misbah warehouse and logistics fleet" },
