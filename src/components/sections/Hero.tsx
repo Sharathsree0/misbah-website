@@ -5,10 +5,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion, AnimatePresence } from "framer-motion";
 
-import hero1 from "../../../public/images/hero/hero8.jpg";
+import hero1 from "../../../public/images/hero/hero7.jpg";
 import hero2 from "../../../public/images/hero/hero5.jpg";
-import hero3 from "../../../public/images/hero/hero7.jpg";
-import hero4 from "../../../public/images/hero/hero8.jpg";
+import hero3 from "../../../public/images/hero/hero6.jpg";
+import hero4 from "../../../public/images/hero/hero7.jpg";
 
 const slides = [
   { image: hero1, alt: "Misbah warehouse and logistics fleet" },
@@ -53,13 +53,19 @@ export default function Hero() {
           >
             <motion.div
               className="relative h-full w-full"
+              // 1. Reduced scale from 1.12 to 1.05 for better clarity
               animate={
                 currentImage === index && !prefersReducedMotion
-                  ? { scale: 1.12 }
+                  ? { scale: 1.05 }
                   : { scale: 1 }
               }
               initial={{ scale: 1 }}
               transition={{ duration: AUTOPLAY_MS / 600 + 1.5, ease: "linear" }}
+              // 2. Added style for better hardware acceleration and rendering quality
+              style={{
+                willChange: "transform",
+                backfaceVisibility: "hidden"
+              }}
             >
               <Image
                 src={slide.image}
@@ -68,6 +74,8 @@ export default function Hero() {
                 priority={index === 0}
                 sizes="100vw"
                 className="object-cover"
+                // 3. Ensuring quality setting for Next/Image
+                quality={100}
               />
             </motion.div>
           </div>
