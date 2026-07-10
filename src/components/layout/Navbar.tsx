@@ -3,6 +3,8 @@
 import { useEffect, useState } from "react";
 import { Search, Globe, ChevronDown, Menu, X } from "lucide-react";
 import { usePathname } from 'next/navigation';
+import Link from 'next/link';
+
 export default function Navbar() {
     const [isScrolled, setIsScrolled] = useState(false);
     const [mobileMenu, setMobileMenu] = useState(false);
@@ -49,7 +51,7 @@ export default function Navbar() {
             <nav className="mx-auto flex max-w-[90rem] items-center justify-between px-6 md:px-12 relative">
 
                 {/* ================= Logo (Left Aligned) ================= */}
-                <a href="/" className="group flex items-center gap-3 w-48">
+                <Link href="/" className="group flex items-center gap-3 w-48">
                     <img
                         src="/images/logo/misbah-logo.png"
                         alt="Misbah"
@@ -68,7 +70,7 @@ export default function Navbar() {
                             Fair Trading Center
                         </p>
                     </div>
-                </a>
+                </Link>
 
                 {/* ================= Desktop Menu (Centered Alignment with Fixed Spacing) ================= */}
                 <div
